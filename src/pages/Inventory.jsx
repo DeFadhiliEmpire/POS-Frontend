@@ -26,7 +26,7 @@ const PILL = {
 };
 const BAR = { in: "bg-emerald-500", low: "bg-orange-400", out: "bg-red-500" };
 const selectCls =
-  "h-11 rounded-xl border border-slate-200 bg-white px-3 text-[13px] text-slate-700 focus:outline-none focus:border-brand focus:ring-[3px] focus:ring-brand/20";
+  "h-11 rounded-sm border border-slate-200 bg-white px-3 text-[13px] text-slate-700 focus:outline-none focus:border-[#16915f] focus:ring-[3px] focus:ring-[#16915f]/20 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 
 function pageList(page, pages) {
   if (pages <= 5) return Array.from({ length: pages }, (_, i) => i + 1);
@@ -67,7 +67,7 @@ function StatCard({ icon: Icon, label, value, tone, active, onClick }) {
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`card p-4 flex items-center gap-4 text-left transition hover:shadow-md ${active ? "ring-2 ring-brand/40 border-brand/40" : ""}`}
+      className={`bg-white rounded-2xl border border-slate-200/70 shadow-[0_1px_2px_rgba(16,24,40,.04)] p-4 flex items-center gap-4 text-left transition hover:shadow-md ${active ? "ring ring-#16915f border-#16915f" : ""}`}
     >
       <span className={`w-12 h-12 rounded-xl grid place-items-center ${tone}`}>
         <Icon size={22} />
@@ -212,7 +212,7 @@ export default function Inventory() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by product name or barcode..."
             aria-label="Search inventory"
-            className="w-full h-11 rounded-xl border border-slate-200 bg-white pl-11 pr-4 text-[14px] focus:outline-none focus:border-brand focus:ring-[3px] focus:ring-brand/20"
+            className="w-full h-11 rounded-sm border border-slate-200 bg-white pl-11 pr-4 text-[14px] focus:outline-none focus:border-[#16915f] focus:ring-[3px] focus:ring-[#16915f]/20"
           />
         </div>
         <select
@@ -254,11 +254,16 @@ export default function Inventory() {
                   "Reorder Level",
                   "Status",
                 ].map((h) => (
-                  <th key={h} className="th px-5">
+                  <th
+                    key={h}
+                    className="text-left text-[11.5px] font-medium text-slate-500 px-3 py-2.5 px-5"
+                  >
                     {h}
                   </th>
                 ))}
-                <th className="th px-5 text-right">Actions</th>
+                <th className="text-left text-[11.5px] font-medium text-slate-500 px-3 py-2.5 px-5 text-right">
+                  Actions
+                </th>
               </tr>
             </thead>
             <tbody
