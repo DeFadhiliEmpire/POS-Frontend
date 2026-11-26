@@ -274,7 +274,7 @@ export default function Inventory() {
                 );
                 return (
                   <tr key={p.id} className="h-[66px] hover:bg-slate-50/60">
-                    <td className="td px-5">
+                    <td className="px-3 py-2.5 text-[12.5px] px-5">
                       <div className="flex items-center gap-3">
                         <Thumb src={p.imageUrl} name={p.name} />
                         <span className="text-[13.5px] font-medium">
@@ -282,10 +282,10 @@ export default function Inventory() {
                         </span>
                       </div>
                     </td>
-                    <td className="td px-5 font-mono text-[12.5px] text-slate-600">
+                    <td className="px-3 py-2.5 text-[12.5px] px-5 font-mono text-[12.5px] text-slate-600">
                       {p.sku}
                     </td>
-                    <td className="td px-5 w-[130px]">
+                    <td className="px-3 py-2.5 text-[12.5px] px-5 w-[130px]">
                       <b
                         className={`text-[14px] ${st === "out" ? "text-red-600" : st === "low" ? "text-orange-600" : ""}`}
                       >
@@ -301,15 +301,17 @@ export default function Inventory() {
                         />
                       </div>
                     </td>
-                    <td className="td px-5">{p.reorderLevel}</td>
-                    <td className="td px-5">
+                    <td className="px-3 py-2.5 text-[12.5px] px-5">
+                      {p.reorderLevel}
+                    </td>
+                    <td className="px-3 py-2.5 text-[12.5px] px-5">
                       <span
                         className={`px-2.5 py-1 rounded-md text-[11.5px] font-medium ${cls}`}
                       >
                         {label}
                       </span>
                     </td>
-                    <td className="td px-5">
+                    <td className="px-3 py-2.5 text-[12.5px] px-5">
                       <div className="flex justify-end">
                         <button
                           onClick={() => {
